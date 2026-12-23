@@ -1,0 +1,20 @@
+{
+  "name": "deskdown",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Live, adaptive Windows wallpaper that builds its world around your desktop icons",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --dev && node tools/serve.mjs",
+    "test": "node --test test/",
+    "shots": "python3 tools/shoot.py",
+    "app:dev": "cd core && npx --yes @tauri-apps/cli@2 dev",
+    "app:build": "cd core && npx --yes @tauri-apps/cli@2 build"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "vazirmatn": "^33.0.3"
+  }
+}

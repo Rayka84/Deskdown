@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Wallpaper windows and the settings window may talk to the core",
+  "windows": ["wall-*", "settings"],
+  "permissions": ["core:default"]
+}

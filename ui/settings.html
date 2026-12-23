@@ -1,0 +1,21 @@
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Deskdown</title>
+<style>/*FONT*/ /*BASE*/
+body{display:grid;grid-template-columns:minmax(0,1fr) 330px;height:100vh;overflow:hidden}
+main{overflow:auto;padding:20px}
+aside{overflow:auto;background:var(--panel);border-inline-start:1px solid var(--line);padding:8px 20px 24px}
+#preview{position:relative;height:min(38vh,340px);border-radius:12px;overflow:hidden;background:#000}
+#preview p{position:absolute;inset:auto 0 0;padding:34px 16px 12px;background:linear-gradient(#0000,#000b);line-height:1.5}
+#preview b{font-size:19px;display:block}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 10px;flex-wrap:wrap}
+h1{font-size:16px}h2{font-size:14px;margin:18px 0 6px;padding-top:16px;border-top:1px solid var(--line)}h2:first-child{border:0;padding:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.row{margin:10px 0}.row>label,.row>.t{display:flex;justify-content:space-between;gap:10px;margin-bottom:3px}.row output{color:var(--soft)}
+.sw{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:6px 0;cursor:pointer}
+.sw small{display:block;color:var(--soft);font-size:12px;line-height:1.5}
+.sw input{appearance:none;flex:none;width:40px;height:22px;border-radius:11px;background:#4a4a55;position:relative;cursor:pointer;transition:background .15s}
+.sw input::after{content:"";position:absolute;inset:3px auto auto 3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw input:checked{background:var(--accent)}.sw input:checked::after{transform:translateX(18px);background:var(--on-accent)}
+select{width:100%}#error{color:#ff9c8c}
+@media(max-width:760px){body{display:block;height:auto;overflow:auto}aside{border:0}main{overflow:visible}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><main><div id="preview"><canvas></canvas><p><b></b><span></span></p></div><div class="bar"><h1>محیط‌ها</h1><div id="target"></div></div><div class="grid"></div></main><aside><p id="error" role="alert"></p></aside><!--SCRIPT-->

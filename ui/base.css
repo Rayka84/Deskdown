@@ -1,0 +1,20 @@
+:root{color-scheme:dark;--bg:#131316;--panel:#1d1d22;--line:#34343c;--text:#efeff2;--soft:#a9a9b4;--accent:#f4b860;--on-accent:#1d1404}
+*{box-sizing:border-box;margin:0}
+body{font:14px/1.6 Vazirmatn,"Segoe UI",Tahoma,sans-serif;color:var(--text);background:var(--bg)}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;background:#2a2a31;border:1px solid var(--line);border-radius:8px;padding:5px 12px;min-height:34px}
+button:hover{background:#35353e}
+button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+select{background:#2a2a31;border:1px solid var(--line);border-radius:8px;padding:5px 10px;min-height:34px}
+input[type=range]{accent-color:var(--accent);width:100%;height:24px;margin:0;display:block}
+.seg{display:flex;gap:2px;background:#2a2a31;border:1px solid var(--line);border-radius:8px;padding:2px}
+.seg button{flex:1;border:0;background:none;padding:3px 10px;min-height:28px;border-radius:6px;white-space:nowrap}
+.seg button:hover{background:#3a3a44}
+.seg button[aria-pressed=true]{background:var(--accent)}
+.card{padding:0;border-radius:10px;overflow:hidden;text-align:start;display:block;background:none;border:2px solid transparent}
+.card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px}
+.card span{display:block;padding:4px 6px 5px;font-size:13px;line-height:1.5}
+.card:hover{background:#26262d}
+.card[aria-pressed=true]{border-color:var(--accent);background:#2b2720;color:var(--text)}
+canvas{display:block;width:100%;height:100%}

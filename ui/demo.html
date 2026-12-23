@@ -1,0 +1,19 @@
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Deskdown</title>
+<style>/*FONT*/ /*BASE*/
+html,body{height:100%;overflow:hidden}canvas{position:fixed;inset:0;height:100vh}
+#desk{position:fixed;inset:0;direction:ltr;touch-action:none}
+.icon{position:absolute;width:76px;padding:0;border:1px solid transparent;border-radius:3px;background:none;text-align:center;font-size:12px;line-height:15px;color:#fff;text-shadow:0 1px 2px #000,0 0 3px #000;cursor:grab;user-select:none;touch-action:none;transition:left .16s,top .16s}
+.icon:hover{background:#ffffff1c}.icon.drag{transition:none;cursor:grabbing;z-index:2;opacity:.85}
+.icon svg{width:48px;height:48px;display:block;margin:0 auto 4px;pointer-events:none}.icon span{display:block;max-height:30px;overflow:hidden;direction:rtl}
+#panel{position:fixed;inset:auto 12px 12px;background:#17171bf0;border:1px solid var(--line);border-radius:14px;padding:10px 12px;transition:transform .25s}
+#panel.off{transform:translateY(calc(100% + 14px));visibility:hidden;transition:transform .25s,visibility 0s .25s}
+#strip{display:flex;gap:6px;overflow-x:auto;padding:2px;scrollbar-width:thin}#strip .card{flex:1 0 104px;max-width:170px}#strip .card span{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tools{display:flex;gap:10px 20px;align-items:center;flex-wrap:wrap;margin-top:8px}
+#tools label{display:grid;grid-template-columns:auto minmax(80px,170px) auto;gap:10px;align-items:center}#tools output{min-width:40px;font-variant-numeric:tabular-nums}
+.push{margin-inline-start:auto;display:flex;gap:8px;flex-wrap:wrap}
+#open{position:fixed;inset:auto auto 16px 16px;background:#17171bf0}
+#fail{position:fixed;inset:0;display:grid;place-items:center;padding:24px;text-align:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><canvas></canvas><div id="desk"></div>
+<button id="open" type="button" hidden>نمایش پنل</button>
+<section id="panel" aria-label="کنترل نمایش"><div id="strip"></div><div id="tools"></div></section><!--SCRIPT-->

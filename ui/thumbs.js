@@ -1,0 +1,13 @@
+import lava from "./thumbs/lava.webp";
+import skycity from "./thumbs/skycity.webp";
+import ocean from "./thumbs/ocean.webp";
+import ice from "./thumbs/ice.webp";
+import desert from "./thumbs/desert.webp";
+import cyberpunk from "./thumbs/cyberpunk.webp";
+import japan from "./thumbs/japan.webp";
+import space from "./thumbs/space.webp";
+import village from "./thumbs/village.webp";
+import crystal from "./thumbs/crystal.webp";
+import mahallat from "./thumbs/mahallat.webp";
+import bookshelf from "./thumbs/bookshelf.webp";
+export const THUMBS = { lava, skycity, ocean, ice, desert, cyberpunk, japan, space, village, crystal, mahallat, bookshelf };
