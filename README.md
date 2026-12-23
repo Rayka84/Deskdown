@@ -1,65 +1,40 @@
-<div dir="rtl">
+Deskdown
+A live Windows wallpaper that reads your desktop icon positions and builds the scene around them. Twelve environments, each with day and night.
 
-# Deskdown
+Try it
+No install: open Deskdown-demo.html in a browser and drag the icons around.
+On Windows 10/11 (64-bit): run the installer from the release folder. The installer is not digitally signed, so SmartScreen will warn you.
+After installing, the Deskdown icon appears next to the clock. Left-click opens settings, right-click opens the menu. "Exit" restores your previous wallpaper.
 
-پس‌زمینهٔ زندهٔ ویندوز که جای آیکون‌های میزکار را می‌خواند و صحنه را دور آن‌ها می‌سازد. دوازده محیط، هرکدام با روز و شب.
+If something looks wrong
+Turn on "Show icon positions" in settings. The boxes should line up exactly with your icons.
+%APPDATA%\app.deskdown.wallpaper\deskdown.log records which desktop structure was found, how many icons were read, and what failed.
+Building
+Requires Node 20, Rust, and Visual Studio Build Tools.
 
-## امتحان کردن
-
-- **بدون نصب:** فایل `Deskdown-demo.html` را در مرورگر باز کنید و آیکون‌ها را جابه‌جا کنید.
-- **روی ویندوز ۱۰ و ۱۱ (۶۴ بیتی):** نصاب پوشهٔ `release` را اجرا کنید. نصاب امضای دیجیتال ندارد و SmartScreen هشدار می‌دهد.
-
-بعد از نصب، آیکون Deskdown کنار ساعت می‌آید. کلیک چپ تنظیمات را باز می‌کند و کلیک راست منو را. «خروج» پس‌زمینهٔ قبلی را برمی‌گرداند.
-
-## اگر چیزی درست نبود
-
-۱. در تنظیمات «نمایش جای آیکون‌ها» را روشن کنید. کادرها باید دقیقاً روی آیکون‌ها بیفتند.
-
-۲. فایل `%APPDATA%\app.deskdown.wallpaper\deskdown.log` می‌گوید کدام ساختار میزکار پیدا شد، چند آیکون خوانده شد و چه چیزی خطا داد.
-
-## ساختن
-
-به Node 20، ‏Rust و Visual Studio Build Tools نیاز دارد.
-
-</div>
-
-```
 npm install
-npm test             # منطق سکوها، ساعت، چرخش محیط
-npm run dev          # نمایش در مرورگر: / و /settings.html
-npm run app:dev      # برنامه روی ویندوز
-npm run app:build    # نصاب در core/target/release/bundle/nsis
-```
+npm test             # platform logic, clock, scene rotation
+npm run dev          # browser preview: / and /settings.html
+npm run app:dev      # the app on Windows
+npm run app:build    # installer in core/target/release/bundle/nsis
+.github/workflows/windows.yml does the same on GitHub and creates a release for every v* tag.
 
-<div dir="rtl">
+The Python tools need playwright and Pillow:
 
-`.github/workflows/windows.yml` همین کار را روی GitHub انجام می‌دهد و برای هر برچسب `v*` یک انتشار می‌سازد.
+tools/shoot.py: screenshots every scene in day and night and checks icon label contrast (minimum 4.5).
+tools/thumbs.py: regenerates the gallery images.
+tools/ui_test.py and test/pause.py: test the UI and motion pause in a browser.
+Structure
+Folder	Purpose
+core/	Windows app (Tauri 2): pinning the window behind icons, reading icons via IFolderView2, monitors, auto-pause, tray menu
+renderer/	WebGL2 engine: background, platforms, particles, lighting, smooth platform motion
+scenes/	one folder per environment
+ui/	wallpaper page, settings, and browser demo
+Adding a new environment
+Create a folder in scenes/ with four files and add it to scenes/index.js, ui/thumbs.js, and the SCENES list in core/src/settings.rs. npm test verifies the lists match.
 
-ابزارهای پایتون به `playwright` و `Pillow` نیاز دارند:
-
-- `tools/shoot.py`: از هر صحنه در روز و شب عکس می‌گیرد و کنتراست نوشتهٔ آیکون‌ها را می‌سنجد (حداقل ۴٫۵).
-- `tools/thumbs.py`: تصویرهای گالری را از نو می‌سازد.
-- `tools/ui_test.py` و `test/pause.py`: رابط کاربری و توقف حرکت را در مرورگر می‌آزمایند.
-
-## ساختار
-
-| پوشه | کار |
-|---|---|
-| `core/` | برنامهٔ ویندوز (Tauri 2): چسباندن پنجره پشت آیکون‌ها، خواندن آیکون‌ها با `IFolderView2`، نمایشگرها، توقف خودکار، منوی کنار ساعت |
-| `renderer/` | موتور WebGL2: پس‌زمینه، سکوها، ذره‌ها، نور، حرکت نرم سکوها |
-| `scenes/` | هر محیط یک پوشهٔ مستقل |
-| `ui/` | صفحهٔ پس‌زمینه، تنظیمات و نمایش مرورگری |
-
-## افزودن محیط تازه
-
-یک پوشه در `scenes/` با چهار فایل بسازید و آن را به `scenes/index.js`، `ui/thumbs.js` و فهرست `SCENES` در `core/src/settings.rs` اضافه کنید. ‏`npm test` یکی بودن فهرست‌ها را بررسی می‌کند.
-
-- `index.js`: نام، هشت رنگ روز و هشت رنگ شب، و نقاشی لایه‌ها
-- `background.glsl`: تابع `scene(uv, p)`
-- `platform.glsl`: تابع `platform(p, w, cell)`، سکوی زیر هر آیکون
-- `particles.glsl`: حرکت و شکل ذره‌ها
-
-ساده‌ترین نمونه‌ها `lava` و `desert` هستند.
-
-</div>
-"# Deskdown" 
+index.js: name, eight day colors and eight night colors, and layer painting
+background.glsl: scene(uv, p)
+platform.glsl: platform(p, w, cell), the platform under each icon
+particles.glsl: particle motion and shape
+The simplest examples are lava and desert.
